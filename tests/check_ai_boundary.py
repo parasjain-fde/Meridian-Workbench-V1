@@ -1,19 +1,22 @@
-"""Checks for the AI boundary: recorded mode works and the rules stay free of it."""
 
-import subprocess
-import sys
+"""
+Checks for the AI boundary: recorded mode works and the rules stay free of it.
+"""
 
+import subprocess, sys
 from meridian_workbench.ai_client import get_suggestion
 from meridian_workbench.config import load_settings
 from meridian_workbench.loaders import load_notes
+from pdb import set_trace as st
+
 
 RULES_ONLY = "import sys, meridian_workbench.rules; print('meridian_workbench.ai_client' in sys.modules)"
 
 def rules_load_ai_client():
-    """Start a fresh Python, import only the rules, and report whether ai_client came along."""
-    result = subprocess.run(
-        [sys.executable, "-c", RULES_ONLY], capture_output=True, text=True, check=True
-    )
+    """
+    Start a fresh Python, import only the rules, and report whether ai_client came along.
+    """
+    result = subprocess.run([sys.executable, "-c", RULES_ONLY], capture_output=True, text=True, check=True)
     return result.stdout.strip() == "True"
 
 def run_checks():
@@ -31,5 +34,5 @@ def run_checks():
     assert not rules_load_ai_client()
     print("AI boundary checks passed")
 
-if __name__ == "__main__":
-    run_checks()
+
+if __name__ == "__main__": run_checks()
